@@ -84,8 +84,9 @@ export default async function Home() {
 
   return (
     <>
-      {/* Hero — dark split (H1b). Unchanged in the v2 pass: the orange marker
-          circle on the emphasis phrase is correct. */}
+      {/* Hero — dark split (H1b). The emphasis marker is whatever the home page's
+          hero.markerStyle says; it is set to "none" now, because the circle
+          drew slightly distorted around a two-line phrase. */}
       <section className="bg-deep-blue text-white">
         <div className="mx-auto grid max-w-[90rem] items-center gap-14 px-6 pb-10 pt-24 sm:pb-16 sm:pt-32 lg:grid-cols-[1.1fr_1fr]">
           <div>
@@ -103,7 +104,7 @@ export default async function Home() {
               />
             </h1>
             {page.hero?.subheading && (
-              <p className="mt-6 max-w-xl text-body-lg text-white/70">
+              <p className="mt-6 max-w-xl text-body-lg text-white/90">
                 {page.hero.subheading}
               </p>
             )}
