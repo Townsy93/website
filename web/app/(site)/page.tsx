@@ -79,7 +79,7 @@ export default async function Home() {
       value: settings?.hubspotReviewCount,
       label: "5-star HubSpot Directory reviews",
     },
-    { value: settings?.happyClients, label: "Happy clients" },
+    { value: settings?.completedProjects, label: "Completed HubSpot projects" },
   ];
 
   return (

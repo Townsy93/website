@@ -54,6 +54,7 @@ export type SiteSettings = {
   hubspotDirectoryUrl?: string;
   googleReviewCount?: number;
   serviceCtaImage?: ImageWithAlt;
+  completedProjects?: number;
   happyClients?: number;
   hubspotReviewCount?: number;
   newsletterHeading?: string;
@@ -1610,6 +1611,7 @@ export type SITE_SETTINGS_QUERY_RESULT = {
   hubspotDirectoryUrl?: string;
   googleReviewCount?: number;
   serviceCtaImage?: ImageWithAlt;
+  completedProjects?: number;
   happyClients?: number;
   hubspotReviewCount?: number;
   newsletterHeading?: string;

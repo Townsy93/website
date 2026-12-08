@@ -98,7 +98,7 @@ export default async function CaseStudyPage({
       value: settings?.hubspotReviewCount,
       label: "5-star HubSpot Directory reviews",
     },
-    { value: settings?.happyClients, label: "Happy clients" },
+    { value: settings?.completedProjects, label: "Completed HubSpot projects" },
   ];
 
   const hasGallery = (caseStudy.gallery?.length ?? 0) > 0;

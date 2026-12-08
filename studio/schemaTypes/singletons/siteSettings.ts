@@ -118,10 +118,18 @@ export const siteSettings = defineType({
         'Background photo behind the "View more services" banner on every service page; plain Deep Blue until set',
     }),
     defineField({
+      name: 'completedProjects',
+      title: 'Completed HubSpot projects (count)',
+      type: 'number',
+      description: 'The third number in the stats band (home, About and case study pages)',
+      validation: (rule) => rule.integer().min(0),
+    }),
+    defineField({
       name: 'happyClients',
       title: 'Happy clients (count)',
       type: 'number',
-      description: 'Shown in the About page stats band',
+      // Kept so the old value is not lost, but nothing on the site reads it.
+      deprecated: {reason: 'No longer shown. Replaced by "Completed HubSpot projects" in Dec 2026.'},
       validation: (rule) => rule.integer().min(0),
     }),
     defineField({
