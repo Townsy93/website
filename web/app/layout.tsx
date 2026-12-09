@@ -87,7 +87,7 @@ export default async function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${archivo.variable} h-full`}>
+    <html lang="en-NZ" className={`${archivo.variable} h-full`}>
       <body className="flex min-h-full flex-col bg-off-white-tan">
         <JsonLd data={organizationJsonLd} />
         <Analytics

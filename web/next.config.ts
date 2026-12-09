@@ -116,10 +116,16 @@ const nextConfig: NextConfig = {
     ],
   },
   async redirects() {
-    return LEGACY_REDIRECTS.map((redirect) => ({
-      ...redirect,
-      permanent: true,
-    }));
+    return [
+      ...LEGACY_REDIRECTS.map((redirect) => ({
+        ...redirect,
+        permanent: true,
+      })),
+      // Browsers and some crawlers ask for /favicon.ico whatever the page
+      // says; the icon is app/icon.png, linked from every page. Temporary,
+      // so nothing caches the answer if the icon file is ever renamed.
+      { source: "/favicon.ico", destination: "/icon.png", permanent: false },
+    ];
   },
   async headers() {
     return [
