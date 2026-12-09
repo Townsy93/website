@@ -31,6 +31,22 @@
   // makes the next one diagnosable rather than a guess.
   "observability": { "enabled": true },
 
+  // Run the Worker near the data it reads. The page cache (R2 bucket
+  // zippily-website-cache, location OC), the tag cache and Sanity's gateway for
+  // this project are in Sydney/Oceania, but by default the Worker runs wherever
+  // the request lands, so a visitor or crawler overseas paid several round
+  // trips across the Pacific plus a cold start, and Ahrefs kept flagging slow
+  // server response.
+  //
+  // Measured 9 Dec 2026 from eight locations abroad (check-host.net), median
+  // time to a full response: first request 1.45 s -> 0.89 s, other pages
+  // 1.0 to 1.2 s -> about 0.7 s. New Zealand, warm: 0.14 to 0.21 s -> 0.15 to
+  // 0.21 s, so at most about 0.03 s slower (the extra hop to Sydney). Requests
+  // now answer with the header cf-placement: remote-SYD.
+  //
+  // To undo: delete this line and redeploy.
+  "placement": { "region": "gcp:australia-southeast1" },
+
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-07-01",
   "compatibility_flags": ["nodejs_compat"],
