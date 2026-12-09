@@ -18,14 +18,19 @@ import {INDEXNOW_ENDPOINTS, INDEXNOW_KEY} from '../../web/lib/indexNow.ts'
 // fetched first and anything that is not a live 200 is refused, because
 // IndexNow accepts any string with a 200 and says nothing about it. That was
 // learned the hard way: two submissions of mangled paths were "accepted".
+//   npm run indexnow -- --allow-redirects https://www.zippily.co.nz/old-path
+//        for a page that was removed or moved: each URL may answer a permanent
+//        redirect (301 or 308), but only if it lands on a live 200 page.
 const SITE = 'https://www.zippily.co.nz'
-const args = process.argv.slice(2)
+const flags = process.argv.slice(2).filter((a) => a.startsWith('--'))
+const args = process.argv.slice(2).filter((a) => !a.startsWith('--'))
+const allowRedirects = flags.includes('--allow-redirects')
 
 async function run(): Promise<string | null> {
-  if (args.length === 0) return 'Give paths or URLs, or --sitemap.'
+  if (args.length === 0 && !flags.includes('--sitemap')) return 'Give paths or URLs, or --sitemap.'
 
   let urls: string[]
-  if (args.includes('--sitemap')) {
+  if (flags.includes('--sitemap')) {
     const xml = await (await fetch(`${SITE}/sitemap.xml`)).text()
     urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
   } else {
@@ -41,7 +46,19 @@ async function run(): Promise<string | null> {
   await Promise.all(
     urls.map(async (u) => {
       const res = await fetch(u, {redirect: 'manual', headers: {'User-Agent': 'zippily-indexnow-check'}})
-      if (res.status !== 200) dead.push(`${res.status} ${u}`)
+      if (res.status === 200) return
+      if (allowRedirects && (res.status === 301 || res.status === 308)) {
+        // A removed page: fine to announce, provided it leads somewhere live.
+        const to = new URL(res.headers.get('location') ?? '', SITE).toString()
+        const landed = await fetch(to, {redirect: 'manual', headers: {'User-Agent': 'zippily-indexnow-check'}})
+        if (landed.status === 200) {
+          console.log(`  redirect: ${u} -> ${to} (${landed.status})`)
+          return
+        }
+        dead.push(`${res.status} ${u} -> ${to} answers ${landed.status}`)
+        return
+      }
+      dead.push(`${res.status} ${u}`)
     }),
   )
   if (dead.length) {

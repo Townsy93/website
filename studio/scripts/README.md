@@ -27,11 +27,12 @@ npm run content:patch -- <documentId> '<json>'    # set fields on a published do
 ```bash
 npm run indexnow -- /insights/some-post /insights   # tell Bing a page changed (needs no token)
 npm run indexnow -- --sitemap                       # every URL in the live sitemap
+npm run indexnow -- --allow-redirects https://www.zippily.co.nz/old-path   # a page you removed
 ```
 
 In Git Bash on Windows use full URLs (or `MSYS_NO_PATHCONV=1`): a bare `/insights/x` is rewritten
 to `C:/Program Files/Git/insights/x`. The script fetches every URL first and refuses anything that
-is not a live 200.
+is not a live 200. `--allow-redirects` also accepts a permanent redirect (301 or 308), but only if it lands on a live page.
 
 Run `indexnow` after publishing anything that should reach Bing quickly. The publish webhook
 does it too, but from a Cloudflare Worker, and Bing refuses those (HTTP 429), so only Yandex
