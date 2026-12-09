@@ -76,10 +76,13 @@ domain.
   `pageBuilt` boolean that gates the sitemap and search-indexing
   (`web/app/sitemap.ts`, per-page `generateMetadata`) — **this flag, not this
   document, is the authoritative "is it actually live" signal.** As of 1 Nov
-  2026: all 10 services, all 6 industries, Aircall, the free-audit landing page
-  and Careers are `pageBuilt: true`, as are four of five case studies
+  2026: all 10 services, all 6 industries, Aircall and Careers are `pageBuilt: true`, as are four of five case studies
   (`accounting-for-nature`, `beachwood-homes`, `novated-lease-australia`,
   `ph-digital`). Only `house-surveys` is `false`.
+- **Removed 9 Dec 2026:** the free-audit landing page (`/lp/free-hubspot-audit`). The free portal
+  review it offered was withdrawn (see the pricing changelog, 30 Jul 2026). The page is unpublished,
+  its draft is kept in Studio, and the old URL permanently redirects to `/services/hubspot-audit`
+  through a Sanity redirect document.
 - **Not confirmed done:** Cloudflare "Always Use HTTPS" and the apex redirect
   rule's hostname match (`zippily.co.nz`). Until both are set, http copies of
   pages can still appear in audits.
