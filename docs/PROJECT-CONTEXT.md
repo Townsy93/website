@@ -59,10 +59,12 @@ domain.
   `health/` Worker checks them, and the pages, weekly against the live site
 - Sanity project `phzyp5b1`, dataset `production`. Studio is hosted at
   `https://zippily.sanity.studio`; its Presentation preview points at `www`
-- **Worker placement:** pinned near Sydney (`placement.region` in `web/wrangler.jsonc`), where the
-  page cache and Sanity's gateway live. Overseas responses fell about 40% (first request 1.45 s to
-  0.89 s, measured 9 Dec 2026); New Zealand is within about 0.03 s of before. Answers carry
-  `cf-placement: remote-SYD`. Remove the line to undo.
+- **Worker placement: do not pin it.** The Worker was pinned near Sydney on 9 Dec 2026 to speed up
+  overseas visitors, and reverted on 18 Dec. Cloudflare's hand-off from the nearest data centre to
+  Sydney failed intermittently, giving plain-text 500/503 errors on 10 to 30% of requests; Ahrefs
+  crawled during a bad spell (22 of 64 pages 503, robots.txt not accessible) and the health score fell.
+  An identical copy without it returned no errors in 240 requests. The reason is recorded in
+  `web/wrangler.jsonc`. If it is ever retried, test with hundreds of requests over several days.
 - Analytics: GA4 `G-P0NVHJ6RTS`, Microsoft Clarity, and the HubSpot tracking
   code (portal `441648495`, region `ap1`), all switched off in draft mode. No
   consent banner (NZ Privacy Act does not require one)
