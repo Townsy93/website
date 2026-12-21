@@ -8,6 +8,7 @@ import { SanityImage } from "@/components/ui/SanityImage";
 import { InsightFilters } from "@/components/modules/InsightFilters";
 import { PostPills, formatDate } from "@/components/modules/postCard";
 import { NewsletterBand } from "@/components/modules/NewsletterBand";
+import { figureBox } from "@/lib/figureSize";
 
 export const revalidate = 3600;
 
@@ -85,11 +86,14 @@ export default async function InsightsPage() {
               href={`/insights/${featured.slug?.current}`}
               className="mt-4 grid overflow-hidden rounded-2xl bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg lg:grid-cols-[1.1fr_1fr]"
             >
+              {/* The whole cover at its own proportions: title cards carry
+                  their headline inside the picture, and a crop to the text
+                  column's height sliced it off both sides. */}
               <SanityImage
                 image={featured.coverImage}
-                width={560}
-                height={400}
-                className="h-64 w-full object-cover lg:h-full"
+                {...figureBox(featured.coverImage?.asset?._ref, 1000, 600)}
+                fit="max"
+                className="h-auto w-full max-h-[34rem] bg-white object-contain"
                 placeholderLabel="Featured post image"
               />
               <div className="p-9">

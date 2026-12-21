@@ -404,7 +404,10 @@ export default async function Home() {
                       image={post.coverImage}
                       width={560}
                       height={245}
-                      className="h-52 w-full object-cover"
+                      fit="max"
+                      // Whole cover, as on the Insight Hub grid cards: a crop
+                      // sliced the headline off title-card covers.
+                      className="h-52 w-full bg-white object-contain"
                     />
                   )}
                   <div className="p-7">

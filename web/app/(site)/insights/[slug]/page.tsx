@@ -15,6 +15,7 @@ import { PostPills, formatDate } from "@/components/modules/postCard";
 import { FaqJsonLd, JsonLd, breadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { faqFromBody } from "@/lib/faqFromBody";
 import { SITE_URL } from "@/lib/site";
+import { figureBox } from "@/lib/figureSize";
 
 export const revalidate = 3600;
 
@@ -154,11 +155,13 @@ export default async function PostPage({
       {post.coverImage?.asset && (
         <section className="bg-off-white-tan">
           <div className="mx-auto max-w-5xl px-6">
+            {/* Whole cover at its own proportions, never cropped: a title
+                card has its headline inside the picture. */}
             <SanityImage
               image={post.coverImage}
-              width={1040}
-              height={520}
-              className="h-72 w-full rounded-2xl object-cover md:h-130"
+              {...figureBox(post.coverImage?.asset?._ref, 1040, 600)}
+              fit="max"
+              className="mx-auto h-auto w-full max-h-[37.5rem] rounded-2xl object-contain"
             />
           </div>
         </section>
