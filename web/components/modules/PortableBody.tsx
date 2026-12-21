@@ -84,7 +84,8 @@ const components: PortableTextComponents = {
     figure: ({ value }) => {
       // The whole picture, in its own proportions: these are mostly
       // screenshots (a phone screen, an org chart), which a fixed landscape
-      // crop would slice up. Tall ones are capped so they don't fill the page.
+      // crop would slice up. Tall ones are capped so they don't fill the page,
+      // and the exact size is set up front so the space is held while it loads.
       const { width, height } = figureBox(value?.asset?._ref);
       return (
         <figure className="my-4">
@@ -93,7 +94,8 @@ const components: PortableTextComponents = {
             width={width}
             height={height}
             fit="max"
-            className="mx-auto h-auto max-h-[32rem] w-auto max-w-full rounded-2xl object-contain"
+            style={{ width }}
+            className="mx-auto h-auto max-w-full rounded-2xl"
             placeholderLabel="Article image"
           />
           {value?.caption && (

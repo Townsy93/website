@@ -3,14 +3,15 @@ import { describe, it } from "node:test";
 import { figureBox } from "./figureSize.ts";
 
 describe("figureBox", () => {
-  it("keeps a portrait phone screenshot portrait instead of cropping it to landscape", () => {
-    const box = figureBox("image-0123abcd-458x870-webp");
-    assert.deepEqual(box, { width: 458, height: 870 });
+  it("keeps a portrait phone screenshot portrait, capped at the maximum height", () => {
+    const box = figureBox("image-0123abcd-458x878-webp");
+    assert.deepEqual(box, { width: 267, height: 512 });
     assert.ok(box.height > box.width);
   });
 
-  it("scales a wide image down to the maximum width, keeping its proportions", () => {
-    assert.deepEqual(figureBox("image-0123abcd-1592x1274-webp"), { width: 720, height: 576 });
+  it("scales a large image down to fit the box, keeping its proportions", () => {
+    assert.deepEqual(figureBox("image-0123abcd-1592x1274-webp"), { width: 640, height: 512 });
+    assert.deepEqual(figureBox("image-0123abcd-1045x475-png"), { width: 720, height: 327 });
   });
 
   it("does not blow a small image up", () => {
