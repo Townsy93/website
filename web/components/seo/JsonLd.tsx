@@ -1,3 +1,5 @@
+import { plainAnswer } from "@/lib/faqAnswer";
+
 // Renders a JSON-LD structured-data block. Data is built server-side from
 // Sanity content only — never from user input.
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
@@ -49,7 +51,7 @@ export function FaqJsonLd({
         mainEntity: items.map((faq) => ({
           "@type": "Question",
           name: faq.question,
-          acceptedAnswer: { "@type": "Answer", text: faq.answer },
+          acceptedAnswer: { "@type": "Answer", text: plainAnswer(faq.answer ?? "") },
         })),
       }}
     />
