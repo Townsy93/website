@@ -1,6 +1,7 @@
 import { PortableText, type PortableTextComponents } from "next-sanity";
 import { SanityImage } from "@/components/ui/SanityImage";
 import { Marker } from "@/components/ui/Marker";
+import { figureBox } from "@/lib/figureSize";
 
 // Editorial rendering for blockContent (module M31): prose, H2/H3,
 // pull quotes with Sky Blue left border, figures with captions.
@@ -80,22 +81,29 @@ const components: PortableTextComponents = {
         </div>
       );
     },
-    figure: ({ value }) => (
-      <figure className="my-4">
-        <SanityImage
-          image={value}
-          width={720}
-          height={400}
-          className="w-full rounded-2xl object-cover"
-          placeholderLabel="Article image"
-        />
-        {value?.caption && (
-          <figcaption className="mt-2 text-center text-caption text-deep-blue-80">
-            {value.caption}
-          </figcaption>
-        )}
-      </figure>
-    ),
+    figure: ({ value }) => {
+      // The whole picture, in its own proportions: these are mostly
+      // screenshots (a phone screen, an org chart), which a fixed landscape
+      // crop would slice up. Tall ones are capped so they don't fill the page.
+      const { width, height } = figureBox(value?.asset?._ref);
+      return (
+        <figure className="my-4">
+          <SanityImage
+            image={value}
+            width={width}
+            height={height}
+            fit="max"
+            className="mx-auto h-auto max-h-[32rem] w-auto max-w-full rounded-2xl object-contain"
+            placeholderLabel="Article image"
+          />
+          {value?.caption && (
+            <figcaption className="mt-2 text-center text-caption text-deep-blue-80">
+              {value.caption}
+            </figcaption>
+          )}
+        </figure>
+      );
+    },
   },
 };
 
