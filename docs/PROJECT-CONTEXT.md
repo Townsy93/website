@@ -129,6 +129,13 @@ something that should reach Bing quickly, run `npm run indexnow -- <paths>` from
 **Newly tagged pages do not purge on the first publish after the change.**
 Entries already cached carry no tags. One forced re-render fixes it.
 
+**A deploy can leave the list pages and sitemap one post behind.** After deploying on 21 Dec 2026
+the Insight Hub, home page and `/sitemap.xml` came back without a post published minutes earlier
+(the post's own page was fine). Touching `siteSettings` (set `contactEmail` to its current value)
+fixed the Insight Hub and home page but not the sitemap; a no-op patch to the post itself fixed that.
+After any deploy that follows a publish, check the post is in `/insights` and `/sitemap.xml`.
+Posts published on the same day have no defined order on the Insight Hub (Latest card).
+
 **A rebuild can bake stale data.** Next caches fetches at build time — and
 `.next/cache` alone is not enough: the stale prerender also survives in
 `.next/server` and `.open-next` (seen live: the intro photos deployed twice
