@@ -93,7 +93,7 @@ export default async function InsightsPage() {
                 image={featured.coverImage}
                 {...figureBox(featured.coverImage?.asset?._ref, 1000, 600)}
                 fit="max"
-                className="h-auto w-full max-h-[34rem] bg-white object-contain"
+                className="h-auto w-full max-h-[34rem] bg-white object-contain lg:self-center"
                 placeholderLabel="Featured post image"
               />
               <div className="p-9">
