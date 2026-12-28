@@ -230,9 +230,9 @@ export default async function ServicesPage() {
               &ldquo;{page.testimonial.quote}&rdquo;
             </blockquote>
             <p className="mt-8 text-caption font-semibold uppercase tracking-[0.1em] text-deep-blue">
-              {[page.testimonial.name, page.testimonial.company]
+              {[page.testimonial.name, page.testimonial.role, page.testimonial.company]
                 .filter(Boolean)
-                .join(" — ")}
+                .join(", ")}
             </p>
           </div>
         </section>

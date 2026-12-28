@@ -37,7 +37,7 @@ const SERVICE_STAGES = [
   {
     title: "Build",
     icon: "zl-stage-build",
-    text: "Get the platforms and tools to support your strategy, with CRM implementation, websites, landing pages, post-sales, and automation.",
+    text: "Ready to put the pieces in place? We do CRM implementation, websites, landing pages, post-sales and automation.",
   },
   {
     title: "Scale",
@@ -178,9 +178,9 @@ export default async function Home() {
             for NZ and Australian businesses
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-body-lg text-deep-blue-80">
-            Our implementation services fit the tooling around your business,
-            so B2B teams get more out of HubSpot and the surrounding GTM
-            tools.
+            We set HubSpot up around how your business already works, and
+            connect it to the other tools your team uses so nobody&apos;s
+            retyping things between them.
           </p>
           <ButtonLink href="/services" variant="navy" className="mt-8">
             See the services
@@ -341,8 +341,8 @@ export default async function Home() {
                   Let&apos;s face it, one size never really fits all
                 </h2>
                 <p className="mt-3 max-w-xl text-body-lg text-deep-blue-80">
-                  Custom builds fit your business and your industry — with
-                  plenty of sector-specific experience to guide us.
+                  Custom builds fit your business and your industry, and we&apos;ve
+                  got plenty of sector-specific experience to guide us.
                 </p>
               </div>
               {/* Orange on a white section: an explicit owner+designer
@@ -444,7 +444,7 @@ export default async function Home() {
           removed; this band is where "Stay in the loop" lives. */}
       <NewsletterBand
         heading="Stay in the loop."
-        text="Our newsletter aims to keep you informed on all things CRM, AI and Automation."
+        text="Our newsletter covers CRM, AI and automation, in plain English."
       />
     </>
   );

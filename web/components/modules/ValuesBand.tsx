@@ -14,7 +14,7 @@ type ValueCard = {
 export function ValuesBand({
   heading,
   aside,
-  intro = "These four decide what we build, what we don't, and how we talk to you while we do it. They're the difference between a portal that gets used and one that gets abandoned.",
+  intro = "These four decide what we build, what we don't, and how we talk to you while we do it.",
   cards,
   padding = "py-14 sm:py-24",
   background = "bg-white",

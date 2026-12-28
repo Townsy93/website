@@ -14,7 +14,7 @@ const FILTERS = [
     value: "all",
     icon: null,
     blurb:
-      "Every service we offer, in one grid — filter by where you're starting from.",
+      "Every service we offer is in this grid, so filter by where you're starting from.",
   },
   {
     label: "Discover",
@@ -28,14 +28,14 @@ const FILTERS = [
     value: "build",
     icon: "zl-stage-build",
     blurb:
-      "For teams ready to set HubSpot up properly — implementations, automations and integrations built around how you work.",
+      "For teams ready to set HubSpot up properly, with implementation, automation and integrations.",
   },
   {
     label: "Scale",
     value: "scale",
     icon: "zl-stage-scale",
     blurb:
-      "For teams already live on HubSpot who want more from it — optimisation, training and ongoing senior help.",
+      "For teams already live on HubSpot who want more from it, with optimisation, training and ongoing senior help.",
   },
 ] as const;
 
