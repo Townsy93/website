@@ -1,30 +1,7 @@
-import Link from "next/link";
-
-import { parseAnswer } from "@/lib/faqAnswer";
+import { LinkedText } from "@/components/ui/LinkedText";
 
 type Faq = { _key?: string; question?: string | null; answer?: string | null };
 
-// An answer is plain text; [label](/path) inside it becomes a link. The cards
-// are white, so links are deep blue and underlined (orange is for dark only).
-function FaqAnswer({ answer }: { answer: string }) {
-  return (
-    <>
-      {parseAnswer(answer).map((part, index) =>
-        part.href ? (
-          <Link
-            key={index}
-            href={part.href}
-            className="font-medium text-deep-blue underline underline-offset-2 hover:no-underline"
-          >
-            {part.text}
-          </Link>
-        ) : (
-          <span key={index}>{part.text}</span>
-        ),
-      )}
-    </>
-  );
-}
 
 // Module M26 — native details accordion, mutually exclusive, first open.
 // Server-rendered; no client JS.
@@ -67,7 +44,7 @@ export function FaqAccordion({
                   </span>
                 </summary>
                 <p className="max-w-2xl pb-5 text-body text-deep-blue-80">
-                  <FaqAnswer answer={faq.answer ?? ""} />
+                  <LinkedText text={faq.answer ?? ""} />
                 </p>
               </details>
             ))}
@@ -98,7 +75,7 @@ export function FaqAccordion({
                 </span>
               </summary>
               <p className="max-w-2xl pb-5 text-body text-deep-blue-80">
-                <FaqAnswer answer={faq.answer ?? ""} />
+                <LinkedText text={faq.answer ?? ""} />
               </p>
             </details>
           ))}

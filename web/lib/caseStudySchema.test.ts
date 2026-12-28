@@ -31,6 +31,16 @@ describe("caseStudyArticleJsonLd", () => {
     for (const key of ["image", "description", "datePublished", "dateModified"]) assert.equal(key in d, false, key);
   });
 
+  it("says who the article is about when the client's website is known", () => {
+    const d = caseStudyArticleJsonLd({ siteUrl: SITE, slug: "x", client: "Acme", clientUrl: "https://acme.example/" });
+    assert.deepEqual(d.about, { "@type": "Organization", name: "Acme", url: "https://acme.example/" });
+  });
+
+  it("leaves 'about' out without a client website", () => {
+    assert.equal("about" in caseStudyArticleJsonLd({ siteUrl: SITE, slug: "x", client: "Acme" }), false);
+    assert.equal("about" in caseStudyArticleJsonLd({ siteUrl: SITE, slug: "x", clientUrl: "https://acme.example/" }), false);
+  });
+
   it("uses the creation date as the modified date when never edited", () => {
     assert.equal(caseStudyArticleJsonLd({ siteUrl: SITE, slug: "x", createdAt: "2026-07-28T00:00:00Z" }).dateModified, "2026-07-28T00:00:00Z");
   });

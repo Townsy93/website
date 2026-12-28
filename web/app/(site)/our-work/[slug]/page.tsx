@@ -18,10 +18,12 @@ import { CountUp } from "@/components/ui/CountUp";
 import { QuoteMark } from "@/components/ui/QuoteMark";
 import { SanityImage } from "@/components/ui/SanityImage";
 import { CaseStudyCards } from "@/components/modules/CaseStudyCards";
+import { FaqAccordion } from "@/components/modules/FaqAccordion";
+import { LinkedText } from "@/components/ui/LinkedText";
 import { PortableBody } from "@/components/modules/PortableBody";
 import { StatsBand } from "@/components/modules/StatsBand";
 import { VimeoEmbed } from "@/components/modules/VimeoEmbed";
-import { JsonLd, breadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { FaqJsonLd, JsonLd, breadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/lib/site";
 import { caseStudyArticleJsonLd } from "@/lib/caseStudySchema";
 import { urlFor } from "@/sanity/image";
@@ -43,7 +45,8 @@ export async function generateMetadata({
   const caseStudy = await sanityFetch(CASE_STUDY_QUERY, { slug });
   return {
     title: caseStudy?.seo?.metaTitle ?? caseStudy?.client ?? "Case study",
-    description: caseStudy?.seo?.metaDescription ?? caseStudy?.resultLine ?? undefined,
+    description:
+      caseStudy?.seo?.metaDescription ?? caseStudy?.resultLine ?? undefined,
     ...pageMeta(`/our-work/${slug}`, caseStudy?.seo),
     // follow stays true: these pages are redirect targets for the old
     // Squarespace case study URLs, and a nofollow would strand the equity
@@ -132,10 +135,13 @@ export default async function CaseStudyPage({
           imageUrl: articleImage,
           createdAt: caseStudy._createdAt,
           updatedAt: caseStudy._updatedAt,
+          clientUrl: caseStudy.clientUrl,
         })}
       />
+      <FaqJsonLd faqs={caseStudy.faqs} />
       <JsonLd
         data={breadcrumbJsonLd([
+          { name: "Home", url: SITE_URL },
           { name: "Our work", url: `${SITE_URL}/our-work` },
           {
             name: caseStudy.client ?? slug,
@@ -200,7 +206,8 @@ export default async function CaseStudyPage({
                 </Link>
               )}
               {caseStudy.industry?.title &&
-                (caseStudy.industry.pageBuilt && caseStudy.industry.slug?.current ? (
+                (caseStudy.industry.pageBuilt &&
+                caseStudy.industry.slug?.current ? (
                   // Linked only when the industry page is live: an unbuilt
                   // one is noindexed, and a link to it is a dead end.
                   <Link
@@ -237,6 +244,47 @@ export default async function CaseStudyPage({
       {/* Trust stats — the shared band. */}
       <StatsBand stats={trustStats} background="bg-off-white-tan/50" />
 
+      {/* The short version — the first text on the page, the part an AI
+          answer quotes — with the snapshot panel beside it. Either can stand
+          alone; with neither the section is not rendered. */}
+      {(caseStudy.shortVersion || (caseStudy.snapshot?.length ?? 0) > 0) && (
+        <section className="bg-white">
+          <div
+            className={`mx-auto max-w-[90rem] gap-12 px-6 py-14 sm:py-20 ${
+              caseStudy.shortVersion && (caseStudy.snapshot?.length ?? 0) > 0
+                ? "grid lg:grid-cols-[1.2fr_0.8fr]"
+                : "max-w-3xl"
+            }`}
+          >
+            {caseStudy.shortVersion && (
+              <div>
+                <h2 className="text-h2 text-deep-blue">The short version</h2>
+                <p className="mt-6 max-w-2xl text-body-lg text-deep-blue-80">
+                  <LinkedText text={caseStudy.shortVersion} />
+                </p>
+              </div>
+            )}
+            {(caseStudy.snapshot?.length ?? 0) > 0 && (
+              <dl className="rounded-2xl border border-deep-blue/15 bg-off-white-tan/40 px-6 py-2">
+                {caseStudy.snapshot?.map((row) => (
+                  <div
+                    key={row._key}
+                    className="border-b border-deep-blue/10 py-4 last:border-b-0"
+                  >
+                    <dt className="text-caption font-semibold uppercase tracking-[0.1em] text-deep-blue-80">
+                      {row.label}
+                    </dt>
+                    <dd className="mt-1 text-body text-deep-blue">
+                      {row.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+        </section>
+      )}
+
       {hasStorySections ? (
         <>
           {/* About the client — image beside plain paragraphs. */}
@@ -255,9 +303,22 @@ export default async function CaseStudyPage({
                 </h2>
                 <div className="mt-6 flex max-w-xl flex-col gap-4 text-body text-deep-blue-80">
                   {aboutParagraphs.map((part) => (
-                    <p key={part.slice(0, 40)}>{part}</p>
+                    <p key={part.slice(0, 40)}>
+                      <LinkedText text={part} />
+                    </p>
                   ))}
                 </div>
+                {caseStudy.clientUrl && (
+                  <a
+                    href={caseStudy.clientUrl}
+                    target="_blank"
+                    rel="noopener"
+                    className="mt-5 inline-block text-body font-semibold text-deep-blue underline underline-offset-2 hover:no-underline"
+                  >
+                    Visit {caseStudy.client}&rsquo;s website
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                )}
               </div>
             </div>
           </section>
@@ -280,18 +341,23 @@ export default async function CaseStudyPage({
                             {column.title}
                           </h2>
                           <div className="mt-7 flex flex-col gap-7">
-                            {column.items?.map((item) => (
+                            {column.items?.map((item, itemIndex) => (
                               <div key={item._key}>
                                 {/* Orange caps per Sean's explicit direction,
                                     matching the design. */}
                                 {item.heading && (
                                   <h3 className="text-caption font-semibold uppercase tracking-[0.1em] text-deep-orange">
+                                    {column.title === "The solution" &&
+                                      caseStudy.numberSolutionSteps &&
+                                      `${itemIndex + 1}. `}
                                     {item.heading}
                                   </h3>
                                 )}
                                 <div className="mt-2 flex max-w-xl flex-col gap-3 text-body text-deep-blue-80">
                                   {paragraphs(item.text).map((part) => (
-                                    <p key={part.slice(0, 40)}>{part}</p>
+                                    <p key={part.slice(0, 40)}>
+                                      <LinkedText text={part} />
+                                    </p>
                                   ))}
                                 </div>
                               </div>
@@ -301,6 +367,16 @@ export default async function CaseStudyPage({
                       ),
                   )}
                 </div>
+              </div>
+            </section>
+          )}
+
+          {/* More detail — the before/after table, tools used. Its own field,
+              so a case study's old intro in "Story" never surfaces here. */}
+          {(caseStudy.detailBody?.length ?? 0) > 0 && (
+            <section className="bg-white">
+              <div className="mx-auto max-w-3xl px-6 pb-14 sm:pb-24">
+                <PortableBody value={caseStudy.detailBody} />
               </div>
             </section>
           )}
@@ -354,7 +430,7 @@ export default async function CaseStudyPage({
             <h2 className="text-h2">The results</h2>
             {caseStudy.resultsText && (
               <p className="mt-5 max-w-xl text-body-lg text-white/75">
-                {caseStudy.resultsText}
+                <LinkedText text={caseStudy.resultsText} tone="dark" />
               </p>
             )}
             {(caseStudy.resultsBullets?.length ?? 0) > 0 && (
@@ -425,21 +501,55 @@ export default async function CaseStudyPage({
 
       {/* The quote — the brand speech-bubble mark (decorative, not text, so
           the AA ruling doesn't apply); the attribution is Deep Blue. */}
-      {caseStudy.testimonial?.quote && (
+      {(caseStudy.quotes?.length ?? 0) > 0 && caseStudy.testimonial ? (
         <section className="bg-white">
           <div className="mx-auto max-w-3xl px-6 py-14 sm:py-24 text-center">
             <QuoteMark className="mx-auto h-14 w-14" />
-            <blockquote className="mt-8 text-body-lg leading-relaxed text-deep-blue md:text-h4 md:font-normal">
-              &ldquo;{caseStudy.testimonial.quote}&rdquo;
-            </blockquote>
+            <h2 className="mt-6 text-h2 text-deep-blue">In their words</h2>
+            <div className="mt-8 flex flex-col gap-8">
+              {caseStudy.quotes?.map((quote) => (
+                <blockquote
+                  key={quote.slice(0, 40)}
+                  className="text-body-lg leading-relaxed text-deep-blue md:text-h4 md:font-normal"
+                >
+                  &ldquo;{quote}&rdquo;
+                </blockquote>
+              ))}
+            </div>
             <p className="mt-8 text-caption font-semibold uppercase tracking-[0.1em] text-deep-blue">
-              {[caseStudy.testimonial.name, caseStudy.testimonial.company]
+              {[
+                caseStudy.testimonial.name,
+                caseStudy.testimonial.role,
+                caseStudy.testimonial.company,
+              ]
                 .filter(Boolean)
-                .join(" — ")}
+                .join(", ")}
             </p>
           </div>
         </section>
+      ) : (
+        caseStudy.testimonial?.quote && (
+          <section className="bg-white">
+            <div className="mx-auto max-w-3xl px-6 py-14 sm:py-24 text-center">
+              <QuoteMark className="mx-auto h-14 w-14" />
+              <blockquote className="mt-8 text-body-lg leading-relaxed text-deep-blue md:text-h4 md:font-normal">
+                &ldquo;{caseStudy.testimonial.quote}&rdquo;
+              </blockquote>
+              <p className="mt-8 text-caption font-semibold uppercase tracking-[0.1em] text-deep-blue">
+                {[caseStudy.testimonial.name, caseStudy.testimonial.company]
+                  .filter(Boolean)
+                  .join(" — ")}
+              </p>
+            </div>
+          </section>
+        )
       )}
+
+      <FaqAccordion
+        heading="Frequently asked questions"
+        faqs={caseStudy.faqs}
+        name="case-study-faq"
+      />
 
       {/* More of our work — the designer's closing strip: three other
           stories so the page ends with somewhere to go next. */}
@@ -467,14 +577,23 @@ export default async function CaseStudyPage({
           footer are both Deep Blue and otherwise read as one block. */}
       <section className="border-b border-white/15 bg-deep-blue text-white">
         <div className="mx-auto max-w-3xl px-6 py-14 sm:py-24 text-center">
-          <h2 className="text-h2">Want a story like this one?</h2>
+          <h2 className="text-h2">
+            {caseStudy.closingCta?.heading ?? "Want a story like this one?"}
+          </h2>
           <div className="mx-auto mt-6 h-0.5 w-14 bg-sky-blue" aria-hidden />
           <p className="mx-auto mt-6 max-w-2xl text-body-lg text-white/65">
-            A free 30-minute chat about where your HubSpot is at — no pitch
-            deck, no pressure.
+            {caseStudy.closingCta?.text ? (
+              <LinkedText text={caseStudy.closingCta.text} tone="dark" />
+            ) : (
+              "A free 30-minute chat about where your HubSpot is at — no pitch deck, no pressure."
+            )}
           </p>
-          <ButtonLink href="/contact" variant="orange" className="mt-10">
-            Book your free chat
+          <ButtonLink
+            href={caseStudy.closingCta?.buttonUrl ?? "/contact"}
+            variant="orange"
+            className="mt-10"
+          >
+            {caseStudy.closingCta?.buttonLabel ?? "Book your free chat"}
           </ButtonLink>
         </div>
       </section>

@@ -224,6 +224,119 @@ export const caseStudy = defineType({
       group: 'content',
       description: 'Full story for the detail page',
     }),
+    // --- Case study v3 additions (Dec 2026, Accounting for Nature refresh) ---
+    // All optional and hidden on the page when empty, so earlier case studies
+    // render exactly as before. Plain-text fields accept [label](/path) links.
+    defineField({
+      name: 'shortVersion',
+      title: 'The short version',
+      type: 'text',
+      rows: 4,
+      group: 'content',
+      description:
+        'Shown first, under the hero. The 2 to 3 sentence answer AI search quotes. Links: [label](/path).',
+      validation: (rule) => rule.max(600),
+    }),
+    defineField({
+      name: 'snapshot',
+      title: 'Snapshot panel',
+      type: 'array',
+      group: 'content',
+      description:
+        'Label and value pairs shown beside the short version (client, sector, location, HubSpot, connected to, services, result).',
+      of: [
+        defineArrayMember({
+          name: 'snapshotRow',
+          type: 'object',
+          fields: [
+            defineField({
+              name: 'label',
+              title: 'Label',
+              type: 'string',
+              validation: (rule) => rule.required().max(30),
+            }),
+            defineField({
+              name: 'value',
+              title: 'Value',
+              type: 'string',
+              validation: (rule) => rule.required().max(160),
+            }),
+          ],
+          preview: {select: {title: 'label', subtitle: 'value'}},
+        }),
+      ],
+      validation: (rule) => rule.max(10),
+    }),
+    defineField({
+      name: 'clientUrl',
+      title: 'Client website',
+      type: 'url',
+      group: 'content',
+      description:
+        'Adds a "Visit their website" link under About the client, and names the client in the page markup.',
+      validation: (rule) => rule.uri({scheme: ['https']}),
+    }),
+    defineField({
+      name: 'numberSolutionSteps',
+      title: 'Number the solution steps',
+      type: 'boolean',
+      group: 'content',
+      initialValue: false,
+      description: 'On: the solution items are shown as numbered steps 1, 2, 3.',
+    }),
+    defineField({
+      name: 'detailBody',
+      title: 'More detail (table, tools used)',
+      type: 'blockContent',
+      group: 'content',
+      description:
+        'Shown after the solution and before the results. For a before/after table, "What we used", and similar.',
+    }),
+    defineField({
+      name: 'quotes',
+      title: 'Quotes ("In their words")',
+      type: 'array',
+      group: 'content',
+      of: [defineArrayMember({type: 'text', rows: 3})],
+      validation: (rule) => rule.max(3),
+      description:
+        'Up to three verbatim quotes, all attributed to the person on the Testimonial above. When filled, these replace the single testimonial quote on the page.',
+    }),
+    defineField({
+      name: 'faqs',
+      title: 'FAQs',
+      type: 'array',
+      group: 'content',
+      of: [defineArrayMember({type: 'faqItem'})],
+      validation: (rule) => rule.max(8),
+      description:
+        'Shown as an accordion near the end, and used for the FAQ search markup, so the two can never differ. Links: [label](/path).',
+    }),
+    defineField({
+      name: 'closingCta',
+      title: 'Closing call to action (override)',
+      type: 'object',
+      group: 'content',
+      description: 'Leave empty to keep the standard "Want a story like this one?" closing section.',
+      fields: [
+        defineField({name: 'heading', title: 'Heading', type: 'string', validation: (rule) => rule.max(80)}),
+        defineField({
+          name: 'text',
+          title: 'Text',
+          type: 'text',
+          rows: 3,
+          description: 'Links: [label](/path).',
+          validation: (rule) => rule.max(400),
+        }),
+        defineField({name: 'buttonLabel', title: 'Button label', type: 'string', validation: (rule) => rule.max(40)}),
+        defineField({
+          name: 'buttonUrl',
+          title: 'Button link',
+          type: 'url',
+          validation: (rule) => rule.uri({scheme: ['https'], allowRelative: false}),
+        }),
+      ],
+    }),
     defineField({name: 'seo', title: 'SEO', type: 'seo', group: 'seo'}),
   ],
   preview: {

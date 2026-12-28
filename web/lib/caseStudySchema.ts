@@ -17,6 +17,7 @@ export function caseStudyArticleJsonLd({
   imageUrl,
   createdAt,
   updatedAt,
+  clientUrl,
 }: {
   siteUrl: string;
   slug: string;
@@ -26,6 +27,8 @@ export function caseStudyArticleJsonLd({
   imageUrl?: string | null;
   createdAt?: string | null;
   updatedAt?: string | null;
+  /** The client's own website; when present the Article says who it is about. */
+  clientUrl?: string | null;
 }): Record<string, unknown> {
   const url = `${siteUrl}/our-work/${slug}`;
   const org = { "@id": `${siteUrl}/#organization` };
@@ -40,6 +43,10 @@ export function caseStudyArticleJsonLd({
     author: org,
     publisher: org,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    about:
+      client && clientUrl
+        ? { "@type": "Organization", name: client, url: clientUrl }
+        : undefined,
   };
   return Object.fromEntries(Object.entries(data).filter(([, v]) => v !== undefined));
 }

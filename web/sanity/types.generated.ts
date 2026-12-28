@@ -1179,6 +1179,28 @@ export type CaseStudy = {
   resultsBullets?: Array<string>;
   fullBleedPhoto?: ImageWithAlt;
   body?: BlockContent;
+  shortVersion?: string;
+  snapshot?: Array<{
+    label: string;
+    value: string;
+    _type: "snapshotRow";
+    _key: string;
+  }>;
+  clientUrl?: string;
+  numberSolutionSteps?: boolean;
+  detailBody?: BlockContent;
+  quotes?: Array<string>;
+  faqs?: Array<
+    {
+      _key: string;
+    } & FaqItem
+  >;
+  closingCta?: {
+    heading?: string;
+    text?: string;
+    buttonLabel?: string;
+    buttonUrl?: string;
+  };
   seo?: Seo;
 };
 
@@ -2305,6 +2327,28 @@ export type CASE_STUDY_QUERY_RESULT = {
   resultsBullets?: Array<string>;
   fullBleedPhoto?: ImageWithAlt;
   body?: BlockContent;
+  shortVersion?: string;
+  snapshot?: Array<{
+    label: string;
+    value: string;
+    _type: "snapshotRow";
+    _key: string;
+  }>;
+  clientUrl?: string;
+  numberSolutionSteps?: boolean;
+  detailBody?: BlockContent;
+  quotes?: Array<string>;
+  faqs?: Array<
+    {
+      _key: string;
+    } & FaqItem
+  >;
+  closingCta?: {
+    heading?: string;
+    text?: string;
+    buttonLabel?: string;
+    buttonUrl?: string;
+  };
   seo?: Seo;
 } | null;
 
