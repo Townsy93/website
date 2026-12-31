@@ -69,7 +69,7 @@ export function Footer({ settings }: { settings?: FooterSettings }) {
             className="h-9 w-auto"
           />
           <p className="mt-3 max-w-xs text-body text-white/70">
-            HubSpot implementation and RevOps for NZ &amp; AU businesses — done
+            HubSpot implementation and RevOps for NZ &amp; AU businesses, done
             zippily.
           </p>
           {/* Socials sit here, left-aligned under the brand, rather than in
